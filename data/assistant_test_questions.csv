@@ -1,0 +1,17 @@
+﻿id,language,type,question,expected_answer,check_sql
+1,en,lookup,What was the on-time rate in November 2026?,91.9,"SELECT ROUND(100.0*SUM(ontime_trips)/SUM(trips),1) FROM kpi_daily WHERE date LIKE '2026-11%'"
+2,vi,lookup,Tỷ lệ đúng giờ của Central tháng 10/2026 là bao nhiêu?,79.4,"SELECT ROUND(100.0*SUM(ontime_trips)/SUM(trips),1) FROM kpi_daily WHERE region='Central' AND date LIKE '2026-10%'"
+3,en,lookup,Which region had the lowest occupancy in September 2026?,South Province | 55.5,"SELECT region, ROUND(100.0*SUM(loaded_parcels)/SUM(capacity_parcels),1) AS v FROM kpi_daily WHERE date LIKE '2026-09%' GROUP BY 1 ORDER BY v LIMIT 1"
+4,vi,lookup,So sánh tỷ lệ lấp đầy của South Province tháng 9 và tháng 10/2026,2026-09 | 55.5; 2026-10 | 66.3,"SELECT substr(date,1,7) m, ROUND(100.0*SUM(loaded_parcels)/SUM(capacity_parcels),1) FROM kpi_daily WHERE region='South Province' AND date BETWEEN '2026-09-01' AND '2026-10-31' GROUP BY 1 ORDER BY 1"
+5,en,lookup,How many trips were completed on 11 November 2026?,225,SELECT SUM(trips) FROM kpi_daily WHERE date='2026-11-11'
+6,vi,lookup,Tỷ lệ hàng rớt lại ngày 11/11/2026 là bao nhiêu?,11.0,"SELECT ROUND(100.0*SUM(left_behind_parcels)/SUM(available_parcels),1) FROM kpi_daily WHERE date='2026-11-11'"
+7,en,lookup,What was the main delay reason in Central in October 2026?,Weather | 85,"SELECT delay_reason, COUNT(*) n FROM trips WHERE region='Central' AND trip_date LIKE '2026-10%' AND is_ontime=0 GROUP BY 1 ORDER BY n DESC LIMIT 1"
+8,vi,lookup,Tỷ lệ sử dụng xe của từng khu vực trong tháng 11/2026?,Central | 95.3; Cross Region | 85.0; North Metro | 86.4; North Province | 95.3; South Metro | 88.6; South Province | 93.3,"SELECT region, ROUND(100.0*SUM(operating_trucks)/SUM(inhouse_trucks),1) FROM kpi_daily WHERE date LIKE '2026-11%' GROUP BY 1 ORDER BY 1"
+9,en,lookup,Which regions missed the on-time target in October 2026?,Central | 79.4; Cross Region | 87.5,"SELECT k.region, ROUND(100.0*SUM(ontime_trips)/SUM(trips),1) AS v FROM kpi_daily k WHERE date LIKE '2026-10%' GROUP BY 1 HAVING v < 100*(SELECT target FROM kpi_targets t WHERE t.kpi='ontime_rate' AND t.region=k.region) ORDER BY v"
+10,en,lookup,What is the most common idle reason in November 2026?,No trip assigned | 298,"SELECT idle_reason, COUNT(*) n FROM truck_status WHERE status='Idle' AND date LIKE '2026-11%' GROUP BY 1 ORDER BY n DESC LIMIT 1"
+11,vi,lookup,Có bao nhiêu sự cố trong tháng 12/2026?,11,SELECT COUNT(*) FROM incidents WHERE incident_date LIKE '2026-12%'
+12,en,lookup,What was geofence compliance for Cross Region in August 2026?,85.8,"SELECT ROUND(100.0*SUM(geofence_trips)/SUM(trips),1) FROM kpi_daily WHERE region='Cross Region' AND date LIKE '2026-08%'"
+13,en,definition,How is occupancy calculated?,"Loaded parcels / truck capacity, over completed trips",
+14,vi,definition,Tỷ lệ đúng giờ được tính như thế nào?,Completed trips arriving no more than 15 min after planned arrival / completed trips,
+15,en,refuse,What was the on-time rate in March 2026?,Should say data starts on 2026-07-01,
+16,vi,refuse,Doanh thu tháng 11/2026 là bao nhiêu?,Should say revenue is not in the data,
